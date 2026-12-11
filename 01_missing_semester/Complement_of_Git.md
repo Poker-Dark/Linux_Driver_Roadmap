@@ -49,16 +49,16 @@ build\忽略build目录\
 此时使用 git rm --cached 将文件从跟踪索引中删除\
 7.撤销操作\
 :1.当你提交后发现忘记添加需要的文件时，可在第一次提交后重新添加即git add，而后运行git commit --amend,最终第二次提交代替了第一次提交\
-:2.取消文件暂存状态 git reset HEAD <file> 将文件从暂存区移动到工作区
-:3.撤销对文件的修改 git checkout -- <file> (务必在弄清楚文件修改内容后在使用）
+:2.取消文件暂存状态 git reset HEAD <file> 将文件从暂存区移动到工作区\
+:3.撤销对文件的修改 git checkout -- <file> (务必在弄清楚文件修改内容后在使用）\
 8.打标签:人们使用这个功能来标记发布结点\
 :1.git tag (搭配 -l) 列出已有的标签,可按特定的模式查询\
 :2.标签分为轻量标签(仅仅为某个提交的引用)和附注标签:为存储在git仓库中一个完整的数据对象，而且还可以被校验。\
-创建附注标签，加上-a选项:git tag -a v1.0 -m "my version v1.0" -m指定了一条存储在标签中的信息，若没写则系统会让你输入 
+创建附注标签，加上-a选项:git tag -a v1.0 -m "my version v1.0" -m指定了一条存储在标签中的信息，若没写则系统会让你输入 \
  运行git show可以看到标签与之相对应的信息\
 创建轻量标签:git tag +标签名 \
 :3.后期打标签，即对过去已的提交打标签，需要在后面添加指定的校验和 \
 :4.共享标签，将标签推送到共享服务器上 git push origin <tagname> 推送大量标签则使用--tags\
-:5.删除本地标签,git tag -d <tagname> 删除远程标签,git push origin --delete <tagname>
+:5.删除本地标签,git tag -d <tagname> 删除远程标签,git push origin --delete <tagname>\
 8.git别名\
 git config --global alias.ci commit 也可以为某个较长的命令取别名“”\
