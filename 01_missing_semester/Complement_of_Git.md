@@ -23,13 +23,32 @@ git restore +文件 丢弃工作区中的修改，恢复文件在暂存区内的
 git restore --staged 取消暂存，将文件从暂存区内移出，保留工作区内的修改\
 4.git分支\
 实现不同功能在不同分支上独立开发\
-git branch 查看分支\
+git branch 查看分支 -v查看每个分支最后一次提交\
 git branch uart 创建uart分支\
-git switch uart 切换到uart分支\
-git switch -c uart 创建并切换到uart分支\
+git switch uart 切换到uart分支 git checkout uart\
+git switch -c uart 创建并切换到uart分支 git checkout -b uart\
 git branch -d uart 删除已合并的分支\
 合并分支：先切换到主分支 git switch main 再git merge uart （git merge后面的是需要合并的分支）\
 即先切换到目标分支，再执行合并指令 同时如果发生合并冲突，需要手动解决冲突，再添加修改并提交 \
+4.1 原理：分支在本质上是指向某一提交对象的可变指针，HEAD指针指向当前所在的分支,切换分支会切换工作目录，会把它恢复成最后一次提交的版本\
+4.2 合并 git merge master 合并冲突处理
+4.3 分支管理 git branch --merged 已合并进当前分支的分支 --no-merged 尚未合并的分支 git branch -m old new 重命名分支\
+4.4 分支开发工作流 长期分支：把经过充分测试的内容合并进更稳定的分支 主题分支：为单一功能/修复开分支,同时开多个互不干扰的试验分支\
+4.5 远程分支 \
+git fetch origin 拉取远程数据 git merge origin/master 合并到本地 git push origin serverfix 推送分支\
+git push origin serverfix:serverfix 将本地分支推送到远程的同名分支\
+跟踪分支:即远程分支有直接关系的本地分支 git checkout --track origin/serverfix 自动建议一个跟踪分支 \
+git checkout serverfix 自动创建跟远程同名的跟踪分支 git checkout -b sf origin/serverfix sf跟踪serverfix git branch -vv 查看所有已设置的跟踪分支\
+git branch -u origin/serverfix 设置本地分支跟踪刚拉取的远程分支或修改当前跟踪分支的上游分支\
+4.6变基rebase \
+定义为将一个分支上的所有修改移动到另一个分支上，前提为这两个分支来自于同一个祖先\
+git checkout A | git rebase B （共同祖先为C) 在执行rebase时，会先找到祖先C，然后与当前分支A进行对比，将A相对于C的修改保存为临时文件，最后将当前分支指向B,该临时文件依序应用到目标基底分支B\
+git checkout B | git merge A 此时所在版本即为合并版本\
+git rebase --onto master server client client是从server中分离的分支，--onto表示取出client从server分支分歧之后的补丁直接应用到master指针(合并client到主分支，不合并server分支)\
+然后想合并server分支了，执行git rebase master server 将server变基到master上\
+rule:如果提交存在于你的仓库之外，别人可以基于你的提交进行开发，那么就不要执行变基\
+变基本质为丢弃一些现有的提交，然后新建一些内容一样但实际上不同的提交\
+用变基解决变基:git fetch | git rebase teamone/master\
 5.远程仓库管理\
 git remote -v 查看远程仓库\
 git remote add origin 仓库地址\
