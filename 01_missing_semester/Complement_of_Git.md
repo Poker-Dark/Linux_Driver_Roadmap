@@ -84,18 +84,29 @@ build\忽略build目录\
 :5.删除本地标签,git tag -d <tagname> 删除远程标签,git push origin --delete <tagname>\
 8.git别名\
 git config --global alias.ci commit 也可以为某个较长的命令取别名“”\
-
+9.GitHub\
 学会git的基本操作，接下来实现将文件上传到GitHub仓库中：\
 方式一：远端仓库存在且不为空，需要进行开发时 git clone最为推荐，若是只需要上传一两个文件，直接在GitHub上进行网页上传即可\
 方式二:远端仓库为空，完整的项目首次上云时，选用init+remote add的形式，连接方式如已经有ssh密钥推荐使用ssh建立连接,同时需要新建与仓库相同的目录进行操作即可\
 同时上传文件时，要看当前分支是否与GitHub上面的分支相一致
-
+10. git-filter-repo & git stash\
 git filter-repo (--force) --path “文件路径" --invert-path 重写历史，即删去该文件的所有上传历史，同时不影响其他文件,注意上传以后需要重新与远程仓库建立链接\
 git stash 将未提交的修改收起来，使工作区变得干净，适用于工作时遇到需要切换分支紧急修改保留当前工作进度 git stash pop 取回最近一份并在抽屉里删除\
 git stash push -m "fafa" 带说明收起，方便辨认 git stash list 列出抽屉里所有收起 git stash apply/drop stash@{1} 取回/删掉特定的一份 git stash show -p 看最近一份修改了什么\
-git 别名 git config --global alias.别名 原名\
 git config --global core.excludesfile ~/.gitignore_global 配置全局gitignore文件，不需要每个文件都配置，清单忽略文件需要自己配置 vim ~/.gitignore_global\
-取消提交 :\
+11.取消提交 :\
 1.利用git log --oneline -num找出你所需要取消提交的哈希值\
 2.git revert <哈希码> 生成反向提交\
 3.push\
+12.Git-协议\
+1)服务器上的Git-协议:\
+:1本地协议:即在项目合作中，通过共享文件系统搭建本地版本库(远程版本库则为同一主机上的另一目录),通过本地版本库进行clone，pull，fetch进行一系统操作，简单方便，但缺点是共享文件系统很难配置，传输速度较慢，每个人都有完整的shell权限，不可避免地可能会损坏版本库和文件\
+:2.HTTP协议\
+::1.智能HTTP协议：只需要运行在标准的HTTP/S端口就能使用各种的HTTP验证机制，通常只需要一个URL，省去为不同需求配置URL，可以提供只读版本库的服务，同时被广泛使用，或许是当下最流行使用git的方式\
+缺点则为在须授权的推送管理凭证比SSH协议麻烦，同时架设HTTP协议的服务器比SSH的服务器棘手,除了这一点其他协议就没有它有优势了\
+::2.dumbHTTP协议：\
+:3.SSH协议\
+大部分服务器都可以通过SSH协议访问，服务器也很容易架设，使用广泛普遍并且安全高效，但不支持匿名访问git仓库\
+:4.Git协议\
+类似于SSH协议，是包含在git里的守护进程，它始终在监听一个特定的端口(9418),访问无需授权.要让版本库支持 Git 协议，需要先创建一个 git-daemon-export-ok 文件,说明要么所有人都可以克隆这个仓库，要么所有人都不能，所以不能通过git协议进行推送,传输速度最快但缺少授权机制，把 Git 协议作为访问项目版本库的唯一手段是不可取的。 一般的做法里，会同时提供 SSH 或者 HTTPS 协议的访问服务，只让少数几个开发者有推送（写）权限，其他人通过 git:// 访问只有读权限。 Git 协议也许也是最难架设的。 它要求有自己的守护进程，这就要配置 xinetd、systemd 或者其他的程序，这些工作并不简单。 它还要求防火墙开放 9418 端口，但是企业防火墙一般不会开放这个非标准端口。 而大型的企业防火墙通常会封锁这个端口。\
+
