@@ -31,7 +31,7 @@ git branch -d uart 删除已合并的分支\
 合并分支：先切换到主分支 git switch main 再git merge uart （git merge后面的是需要合并的分支）\
 即先切换到目标分支，再执行合并指令 同时如果发生合并冲突，需要手动解决冲突，再添加修改并提交 \
 4.1 原理：分支在本质上是指向某一提交对象的可变指针，HEAD指针指向当前所在的分支,切换分支会切换工作目录，会把它恢复成最后一次提交的版本\
-4.2 合并 git merge master 合并冲突处理
+4.2 合并 git merge master 在合并冲突处理中，主要是通过git status来看哪里出现了问题，在通过文件修改或者mergetool(vimdiff)来解决冲突，git status来看是否解决\
 4.3 分支管理 git branch --merged 已合并进当前分支的分支 --no-merged 尚未合并的分支 git branch -m old new 重命名分支\
 4.4 分支开发工作流 长期分支：把经过充分测试的内容合并进更稳定的分支 主题分支：为单一功能/修复开分支,同时开多个互不干扰的试验分支\
 4.5 远程分支 \
