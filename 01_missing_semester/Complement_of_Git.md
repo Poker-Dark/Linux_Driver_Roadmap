@@ -93,7 +93,8 @@ git config --global alias.ci commit 也可以为某个较长的命令取别名�
 git filter-repo (--force) --path “文件路径" --invert-path 重写历史，即删去该文件的所有上传历史，同时不影响其他文件,注意上传以后需要重新与远程仓库建立链接\
 git stash 将未提交的修改收起来，使工作区变得干净，适用于工作时遇到需要切换分支紧急修改保留当前工作进度 git stash pop 取回最近一份并在抽屉里删除\
 git stash push -m "fafa" 带说明收起，方便辨认 git stash list 列出抽屉里所有收起 git stash apply/drop stash@{1} 取回/删掉特定的一份 git stash show -p 看最近一份修改了什么\
-
+git 别名 git config --global alias.别名 原名\
+git config --global core.excludesfile ~/.gitignore_global 配置全局gitignore文件，不需要每个文件都配置，清单忽略文件需要自己配置 vim ~/.gitignore_global\
 取消提交 :\
 1.利用git log --oneline -num找出你所需要取消提交的哈希值\
 2.git revert <哈希码> 生成反向提交\
