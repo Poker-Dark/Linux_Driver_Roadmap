@@ -84,3 +84,15 @@ build\忽略build目录\
 :5.删除本地标签,git tag -d <tagname> 删除远程标签,git push origin --delete <tagname>\
 8.git别名\
 git config --global alias.ci commit 也可以为某个较长的命令取别名“”\
+
+学会git的基本操作，接下来实现将文件上传到GitHub仓库中：\
+方式一：远端仓库存在且不为空，需要进行开发时 git clone最为推荐，若是只需要上传一两个文件，直接在GitHub上进行网页上传即可\
+方式二:远端仓库为空，完整的项目首次上云时，选用init+remote add的形式，连接方式如已经有ssh密钥推荐使用ssh建立连接,同时需要新建与仓库相同的目录进行操作即可\
+同时上传文件时，要看当前分支是否与GitHub上面的分支相一致
+
+git filter-repo (--force) --path “文件路径" --invert-path 重写历史，即删去该文件的所有上传历史，同时不影响其他文件,注意上传以后需要重新与远程仓库建立链接\
+
+取消提交 :\
+1.利用git log --oneline -num找出你所需要取消提交的哈希值\
+2.git revert <哈希码> 生成反向提交\
+3.push\
