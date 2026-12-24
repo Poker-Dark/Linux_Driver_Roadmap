@@ -67,3 +67,34 @@ CFLAGS += -MMD -MP
 -include 表示尝试读取这些依赖文件，即使文件不存在也不会报错
 -的作用是没有文件就跳过不报错，在第一次构建中，由于.d文件为编译的产物故在第一次构建中不存在，没有-就会报错终止
 $(OBJS:.o=.d) 表示将OBJS中的.o后缀改成.d
+六.函数
+1.wildcard函数：让make扫目录
+SRCS := $(wildcard *.c) 按通配模式展开实际存在的文件列表，新建文件时不需要重新修改makefile
+2.patsubst函数：
+OBJS := $(patsubst %.c,%.o,$(SRC)) 等价于 OBJS := $(SRCS:.c=.o) 前者为后者的完整形式 主要优势在于可以将.o文件输出统一到指定的目录中去/bulid/%.o
+3.shell 函数:将命令的输出接到makefile中,执行命令，取标准输出当值
+BUILD_TIME := $(shell date +%Y%m%d-%H%M)
+CFLAGS += -DBUILD_TIME='"BUILD_TIME"'  探测环境，检测工具链是否存在，内核版本号等
+够用就停：shell每展开一次就会执行一次命令，滥用会拖慢构建
+4. :=
+= 每使用一次就会展开一次，每次引用都会执行一次
+:= 赋值一次就定死，右边有函数或者shell调用时一律使用
+5. ifeq：DEBUG开关
+DEBUG ?= 0 //?=表示没定义才赋值,同时命令行赋值（make DEBUG=1优先级高于makefile内部赋值
+ifeq ( $(DEBUG),1 ) //比较的是展开后的字符串
+CFLAGS += -O0 -g
+else
+CFLAGS += -O2
+endif
+6. V=1 控制命令回显
+命令行前加@就不回显(回显，即在执行make中会输出即将执行的命令)
+ifeq ( $(V),1 )
+Q :=
+else
+Q := @
+endif
+默认安静即make V=1，控制每一条命令都回显
+七.调试
+1. make -n 只打印要执行的命令，不真执行，在写好makefile之后先看它要执行的命令在决定要不要执行
+2. $(info ...) 解析到这一行就打印，看变量展开结果：$(info SRCS=$(SRCS))
+3.make -p 打印make的完整规则库(含内置规则和所有变量),怀疑隐含规则捣乱时，搜输出里的目标看它到底套了哪条规则
